@@ -1,0 +1,482 @@
+# Copyright (C) 2026 J&Co Digital Oy
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SuperQuest 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/superquest\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-09-18T14:17:22+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: superquest\n"
+
+#. Plugin Name of the plugin
+#: superquest.php
+#: includes/admin/class-menu.php:90
+#: includes/admin/class-menu.php:91
+#: includes/elementor/class-quest-widget.php:52
+#: includes/elementor/class-quest-widget.php:267
+#: build/quest/index.js:2
+msgid "SuperQuest"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: superquest.php
+msgid "https://superquest.fi"
+msgstr ""
+
+#. Description of the plugin
+#: superquest.php
+msgid "Embed SuperQuest quests, quizzes and polls in your content with a block or as a site-wide popup."
+msgstr ""
+
+#. Author of the plugin
+#: superquest.php
+msgid "J&Co Digital Oy"
+msgstr ""
+
+#. Author URI of the plugin
+#: superquest.php
+msgid "https://jco.fi"
+msgstr ""
+
+#: includes/admin/class-menu.php:101
+msgid "SuperQuest settings"
+msgstr ""
+
+#: includes/admin/class-menu.php:102
+msgid "General"
+msgstr ""
+
+#: includes/admin/class-menu.php:110
+msgid "SuperQuest popup"
+msgstr ""
+
+#: includes/admin/class-menu.php:111
+#: views/admin/popup.php:18
+#: views/admin/usage.php:33
+msgid "Popup"
+msgstr ""
+
+#: includes/admin/class-menu.php:119
+msgid "SuperQuest usage"
+msgstr ""
+
+#: includes/admin/class-menu.php:120
+#: views/admin/usage.php:21
+msgid "Usage"
+msgstr ""
+
+#: includes/admin/class-menu.php:136
+msgid "Organisation"
+msgstr ""
+
+#: includes/admin/class-menu.php:143
+msgid "Organisation ID"
+msgstr ""
+
+#: includes/admin/class-menu.php:152
+msgid "Loader"
+msgstr ""
+
+#: includes/admin/class-menu.php:159
+msgid "Always load"
+msgstr ""
+
+#: includes/admin/class-menu.php:167
+msgid "Cookie consent"
+msgstr ""
+
+#: includes/admin/class-menu.php:175
+msgid "Popup quests"
+msgstr ""
+
+#: includes/admin/class-menu.php:182
+msgid "Excluded pages"
+msgstr ""
+
+#: includes/admin/class-menu.php:191
+#: includes/admin/class-usage-table.php:50
+msgid "Quests"
+msgstr ""
+
+#: includes/admin/class-menu.php:252
+msgid "The organisation whose quests can be inserted. You find the ID in the SuperQuest dashboard."
+msgstr ""
+
+#: includes/admin/class-menu.php:266
+msgid "Saving a new ID fetches the organisation's quests right away."
+msgstr ""
+
+#: includes/admin/class-menu.php:275
+msgid "The SuperQuest loader is a small script from files.jquest.fi that renders quests. It is added to pages that hold a quest — as a block, a shortcode or an Elementor widget — or a popup quest."
+msgstr ""
+
+#: includes/admin/class-menu.php:287
+msgid "Load the SuperQuest loader on every page"
+msgstr ""
+
+#: includes/admin/class-menu.php:288
+msgid "Use this when quests are inserted by other means than the block, the shortcode, the Elementor widget or the popup, for example from a theme template."
+msgstr ""
+
+#: includes/admin/class-menu.php:301
+msgid "Load SuperQuest before cookie consent is given"
+msgstr ""
+
+#: includes/admin/class-menu.php:302
+msgid "Marks the loader as essential for Cookiebot, OneTrust and CookieYes so quests work before the visitor answers the consent banner. Only enable this if your privacy assessment allows it."
+msgstr ""
+
+#: includes/admin/class-menu.php:312
+msgid "Every enabled quest below is inserted at the top of the footer on every page of the site, apart from the excluded pages."
+msgstr ""
+
+#: includes/admin/class-menu.php:360
+msgid "You are not allowed to refresh the quest list."
+msgstr ""
+
+#: includes/admin/class-menu.php:393
+msgid "Quest list refreshed."
+msgstr ""
+
+#. translators: %s: error message.
+#: includes/admin/class-menu.php:404
+#, php-format
+msgid "Could not refresh the quest list: %s"
+msgstr ""
+
+#: includes/admin/class-quests-table.php:46
+msgid "Title"
+msgstr ""
+
+#: includes/admin/class-quests-table.php:47
+#: includes/elementor/class-quest-widget.php:128
+msgid "Quest ID"
+msgstr ""
+
+#: includes/admin/class-quests-table.php:64
+#: includes/admin/class-usage-table.php:88
+#: includes/admin/class-usage-table.php:109
+msgid "(no title)"
+msgstr ""
+
+#. translators: %s: human-readable time difference, e.g. "5 minutes".
+#: includes/admin/class-quests-table.php:91
+#, php-format
+msgid "Last fetched %s ago."
+msgstr ""
+
+#: includes/admin/class-quests-table.php:107
+msgid "No quests fetched yet. Save an Organisation ID or refresh the list."
+msgstr ""
+
+#: includes/admin/class-usage-table.php:46
+msgid "Where"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:47
+msgid "ID"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:48
+msgid "Type"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:49
+msgid "Source"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:102
+msgid "View"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:117
+msgid "Used on:"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:136
+#: includes/elementor/class-quest-widget.php:250
+msgid "No quest selected"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:188
+msgid "Block"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:190
+msgid "Shortcode"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:192
+msgid "Elementor"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:194
+msgid "Unknown"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:207
+msgid "Synced pattern"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:211
+msgid "Elementor template"
+msgstr ""
+
+#: includes/admin/class-usage-table.php:227
+msgid "No quests found."
+msgstr ""
+
+#: includes/class-plugin.php:82
+#: views/admin/general.php:22
+msgid "Settings"
+msgstr ""
+
+#: includes/class-quests.php:99
+msgid "Set an Organisation ID before fetching quests."
+msgstr ""
+
+#: includes/class-quests.php:107
+msgid "The quest list was refreshed a moment ago. Try again shortly."
+msgstr ""
+
+#: includes/class-quests.php:132
+msgid "Could not reach the SuperQuest API."
+msgstr ""
+
+#: includes/class-quests.php:139
+#: includes/class-quests.php:143
+msgid "The SuperQuest API returned an unexpected response."
+msgstr ""
+
+#: includes/class-quests.php:155
+msgid "The SuperQuest API rejected the request."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:91
+#: includes/elementor/class-quest-widget.php:112
+#: views/admin/popup-quests-field.php:56
+#: build/quest/index.js:2
+msgid "Quest"
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:131
+msgid "Use this when the quest is not in the list yet. It takes precedence over the picker."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:211
+#: build/quest/index.js:2
+msgid "No SuperQuest organisation is set for this site."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:212
+#: build/quest/index.js:2
+msgid "Ask an administrator to set the Organisation ID in the SuperQuest settings."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:216
+#: build/quest/index.js:2
+msgid "No quests were found for the organisation."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:225
+#: build/quest/index.js:2
+msgid "Open SuperQuest settings"
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:251
+msgid "Pick a quest in the panel."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:254
+#: build/quest/index.js:1
+msgid "SuperQuest loads this quest when a visitor opens the page."
+msgstr ""
+
+#: includes/elementor/class-quest-widget.php:257
+msgid "This quest is not in the fetched quest list. It still renders, but its title is unknown here."
+msgstr ""
+
+#: includes/rest/class-quests-controller.php:146
+msgid "The configured SuperQuest organisation ID."
+msgstr ""
+
+#: includes/rest/class-quests-controller.php:151
+msgid "The quests available to the organisation."
+msgstr ""
+
+#: includes/rest/class-quests-controller.php:163
+msgid "Message returned by the SuperQuest API with the last fetch."
+msgstr ""
+
+#: includes/rest/class-quests-controller.php:168
+msgid "Unix timestamp of the last fetch, 0 when never fetched."
+msgstr ""
+
+#: includes/rest/class-quests-controller.php:173
+msgid "Whether the current user can change the plugin settings."
+msgstr ""
+
+#: includes/rest/class-quests-controller.php:178
+msgid "URL of the settings screen, empty when the user cannot manage settings."
+msgstr ""
+
+#: views/admin/general.php:39
+msgid "Organisation quests"
+msgstr ""
+
+#: views/admin/general.php:44
+#: build/quest/index.js:2
+msgid "Refresh quests"
+msgstr ""
+
+#: views/admin/popup-excluded-field.php:23
+msgid "Page or post IDs no popup quest is inserted on, separated by commas."
+msgstr ""
+
+#: views/admin/popup-excluded-field.php:34
+msgid "not found"
+msgstr ""
+
+#: views/admin/popup-quests-field.php:32
+msgid "No quests are available yet. Set an Organisation ID on the General screen first."
+msgstr ""
+
+#: views/admin/popup-quests-field.php:47
+msgid "Add a quest"
+msgstr ""
+
+#. translators: %d: position of the quest in the list.
+#: views/admin/popup-quests-field.php:50
+#, php-format
+msgid "Quest %d"
+msgstr ""
+
+#: views/admin/popup-quests-field.php:58
+msgid "— Select a quest —"
+msgstr ""
+
+#: views/admin/popup-quests-field.php:73
+msgid "This quest is no longer in the fetched quest list. Pick another one or remove the entry."
+msgstr ""
+
+#: views/admin/popup-quests-field.php:80
+msgid "Insert this quest above the footer"
+msgstr ""
+
+#: views/admin/popup-quests-field.php:88
+msgid "Remove this quest when saving"
+msgstr ""
+
+#: views/admin/usage.php:26
+msgid "Every page, post, template, synced pattern and Elementor template that holds a SuperQuest quest, whether it was placed as a block, a shortcode or an Elementor widget."
+msgstr ""
+
+#. translators: %s: link to the Popup screen.
+#: views/admin/usage.php:32
+#, php-format
+msgid "Popup quests are not listed: they are inserted site-wide and configured on the %s screen."
+msgstr ""
+
+#: build/quest/index.js:1
+msgid "The request failed."
+msgstr ""
+
+#: build/quest/index.js:1
+msgid "Customer satisfaction quiz"
+msgstr ""
+
+#. translators: %d: number of quests.
+#: build/quest/index.js:2
+#, js-format
+msgid "Quest list refreshed: %d quests."
+msgstr ""
+
+#: build/quest/index.js:2
+msgid "Refreshing quests…"
+msgstr ""
+
+#: build/quest/index.js:2
+msgid "Search quests…"
+msgstr ""
+
+#: build/quest/index.js:2
+msgid "Pick the quest this block should show."
+msgstr ""
+
+#: build/quest/index.js:2
+msgid "This quest is no longer in the fetched quest list. Pick another one or refresh the list."
+msgstr ""
+
+#: build/quest/index.js:2
+msgid "Cancel"
+msgstr ""
+
+#: build/quest/index.js:2
+msgid "Change quest"
+msgstr ""
+
+#. translators: %s: human-readable time difference, e.g. "5 minutes ago".
+#: build/quest/index.js:3
+#, js-format
+msgid "Quest list fetched %s."
+msgstr ""
+
+#: build/quest/index.js:3
+msgid "Edit in SuperQuest dashboard"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block title"
+msgid "SuperQuest"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block description"
+msgid "Insert a SuperQuest quest, quiz or poll."
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "quest"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "quiz"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "gamification"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "learning"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "poll"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "survey"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "rating"
+msgstr ""
+
+#: build/quest/block.json
+msgctxt "block keyword"
+msgid "game"
+msgstr ""

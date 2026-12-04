@@ -1,0 +1,10 @@
+<div {{ wrapper_attributes }}>
+	<p>
+		&copy;
+		{{ companyName }}
+		{% if showStartingYear and startingYear %}
+			{{ startingYear }}&ndash;
+		{% endif %}
+		{{ currentYear }}
+	</p>
+</div>

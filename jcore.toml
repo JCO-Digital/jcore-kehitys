@@ -10,3 +10,4 @@ pluginGit = ["lohko","jcore-portti","jcore-runner","jcore-dummy"]
 pluginExclude = ["ruudukko"]
 pluginInstall = "remote"
 wpImage = "jcodigi/wordpress:8.4"
+template = "jcore3"

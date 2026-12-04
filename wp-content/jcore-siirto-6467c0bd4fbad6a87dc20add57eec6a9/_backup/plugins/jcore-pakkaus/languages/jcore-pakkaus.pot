@@ -1,0 +1,1302 @@
+# Copyright (C) 2026 J&Co Digital Oy
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: JCORE Pakkaus 2.6.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jcore-pakkaus\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-27T12:55:52+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: jcore-pakkaus\n"
+
+#. Plugin Name of the plugin
+#: jcore-pakkaus.php
+#: includes/admin/class-menu.php:66
+#: includes/admin/class-menu.php:67
+#: build/admin.js:34
+msgid "JCORE Pakkaus"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: jcore-pakkaus.php
+msgid "https://github.com/JCO-Digital/jcore-pakkaus"
+msgstr ""
+
+#. Description of the plugin
+#: jcore-pakkaus.php
+msgid "Optimizes uploaded videos (H.264/H.265 MP4, downscaling, HDR to SDR) with a self-hosted FFmpeg optimizer service."
+msgstr ""
+
+#. Author of the plugin
+#: jcore-pakkaus.php
+msgid "J&Co Digital Oy"
+msgstr ""
+
+#. Author URI of the plugin
+#: jcore-pakkaus.php
+msgid "https://jco.fi"
+msgstr ""
+
+#: includes/admin/class-media.php:97
+#: includes/admin/class-media.php:287
+#: includes/rest/class-library-controller.php:241
+msgid "Connect the optimizer service in the settings first."
+msgstr ""
+
+#: includes/admin/class-media.php:111
+msgid "Sent to the optimizer."
+msgstr ""
+
+#: includes/admin/class-media.php:134
+msgid "The original was restored."
+msgstr ""
+
+#: includes/admin/class-media.php:149
+#: includes/class-processor.php:717
+msgid "The original file no longer exists."
+msgstr ""
+
+#: includes/admin/class-media.php:206
+msgid "Videos and images are not being optimized: no optimizer service is connected yet."
+msgstr ""
+
+#: includes/admin/class-media.php:208
+msgid "Connect it"
+msgstr ""
+
+#: includes/admin/class-media.php:221
+#: includes/admin/class-media.php:346
+msgid "Optimization"
+msgstr ""
+
+#: includes/admin/class-media.php:264
+msgid "Optimize videos and images"
+msgstr ""
+
+#. translators: %d: number of videos and images
+#: includes/admin/class-media.php:312
+#, php-format
+msgid "%d file sent to the optimizer."
+msgid_plural "%d files sent to the optimizer."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-media.php:369
+#: build/admin.js:1
+msgid "Waiting"
+msgstr ""
+
+#: includes/admin/class-media.php:372
+#: build/admin.js:1
+msgid "Queued"
+msgstr ""
+
+#. translators: %s: percentage
+#: includes/admin/class-media.php:377
+#, php-format
+msgid "Optimizing %s%%"
+msgstr ""
+
+#: includes/admin/class-media.php:384
+#: build/admin.js:1
+#: build/admin.js:10
+#: build/admin.js:13
+msgid "Optimized"
+msgstr ""
+
+#: includes/admin/class-media.php:386
+msgid "Optimized, with WebP"
+msgstr ""
+
+#: includes/admin/class-media.php:392
+msgid "to"
+msgstr ""
+
+#: includes/admin/class-media.php:399
+#: build/admin.js:1
+msgid "Kept original"
+msgstr ""
+
+#: includes/admin/class-media.php:402
+#: build/admin.js:1
+msgid "Failed"
+msgstr ""
+
+#: includes/admin/class-media.php:405
+#: build/admin.js:1
+msgid "Original restored"
+msgstr ""
+
+#: includes/admin/class-media.php:409
+#: build/admin.js:1
+msgid "Not optimized"
+msgstr ""
+
+#: includes/admin/class-media.php:419
+msgid "Paused: another image optimization plugin is active."
+msgstr ""
+
+#: includes/admin/class-media.php:442
+#: build/admin.js:19
+msgid "Re-optimize"
+msgstr ""
+
+#: includes/admin/class-media.php:442
+#: build/admin.js:19
+msgid "Optimize"
+msgstr ""
+
+#: includes/admin/class-media.php:454
+#: build/admin.js:5
+msgid "Delete the WebP versions and put back any kept original PNG files?"
+msgstr ""
+
+#: includes/admin/class-media.php:455
+#: build/admin.js:2
+msgid "Replace the optimized video with the original file?"
+msgstr ""
+
+#: includes/admin/class-media.php:458
+#: build/admin.js:19
+msgid "Restore original"
+msgstr ""
+
+#: includes/admin/class-media.php:492
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/class-client.php:30
+msgid "The optimizer service URL and API token are not configured."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: error detail
+#: includes/class-client.php:67
+#, php-format
+msgid "Optimizer service returned HTTP %1$d: %2$s"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/class-client.php:188
+#, php-format
+msgid "Downloading the optimized file failed with HTTP %d."
+msgstr ""
+
+#. translators: %s: plugin names, e.g. "EWWW Image Optimizer and Smush"
+#: includes/class-conflicts.php:97
+#, php-format
+msgid "Image optimization is paused because %s is active. Two image optimizers on one site work against each other, so JCORE Pakkaus leaves images alone until it is deactivated. Videos are still optimized."
+msgid_plural "Image optimization is paused because %s are active. Two image optimizers on one site work against each other, so JCORE Pakkaus leaves images alone until they are deactivated. Videos are still optimized."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-images.php:141
+#: includes/class-images.php:151
+msgid "The optimized files do not match the files that were sent."
+msgstr ""
+
+#: includes/class-images.php:170
+msgid "The file changed while it was being optimized. Optimize the image again."
+msgstr ""
+
+#: includes/class-images.php:197
+msgid "A downloaded image is incomplete or not in the expected format."
+msgstr ""
+
+#: includes/class-images.php:260
+#: includes/class-processor.php:752
+msgid "Could not back up the original file."
+msgstr ""
+
+#: includes/class-images.php:276
+msgid "Could not move an optimized file into place."
+msgstr ""
+
+#: includes/class-images.php:308
+#: includes/class-processor.php:825
+msgid "Could not restore the original file."
+msgstr ""
+
+#: includes/class-library.php:302
+#: build/admin.js:10
+msgid "Original"
+msgstr ""
+
+#: includes/class-library.php:307
+#: includes/class-library.php:318
+msgid "Optimized PNG"
+msgstr ""
+
+#: includes/class-library.php:312
+msgid "WebP"
+msgstr ""
+
+#: includes/class-plugin.php:139
+#: build/admin.js:34
+msgid "Settings"
+msgstr ""
+
+#: includes/class-processor.php:149
+msgid "Every minute (JCORE Pakkaus)"
+msgstr ""
+
+#: includes/class-processor.php:251
+msgid "Only videos and JPEG or PNG images can be optimized."
+msgstr ""
+
+#: includes/class-processor.php:257
+msgid "This file is already being optimized."
+msgstr ""
+
+#: includes/class-processor.php:315
+msgid "The image has no JPEG or PNG files to optimize."
+msgstr ""
+
+#: includes/class-processor.php:369
+msgid "The optimizer service is busy with other files from this site. This one is sent when there is room."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-processor.php:382
+#, php-format
+msgid "Could not reach the optimizer service, will retry: %s"
+msgstr ""
+
+#: includes/class-processor.php:470
+msgid "Lost track of the optimization job."
+msgstr ""
+
+#: includes/class-processor.php:483
+msgid "The optimization job no longer exists on the service."
+msgstr ""
+
+#: includes/class-processor.php:566
+msgid "Optimization failed."
+msgstr ""
+
+#: includes/class-processor.php:601
+msgid "Downloading the optimized file…"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/class-processor.php:670
+#, php-format
+msgid "Could not download the optimized file, will retry: %s"
+msgstr ""
+
+#: includes/class-processor.php:738
+msgid "The downloaded file is incomplete or not an MP4."
+msgstr ""
+
+#: includes/class-processor.php:764
+msgid "Could not move the optimized file into place."
+msgstr ""
+
+#: includes/class-processor.php:814
+msgid "No backup of the original file exists."
+msgstr ""
+
+#: includes/class-processor.php:817
+#: includes/class-processor.php:860
+msgid "Wait for the running optimization to finish first."
+msgstr ""
+
+#: includes/class-processor.php:863
+msgid "There are no WebP versions or kept originals to remove."
+msgstr ""
+
+#: includes/rest/class-library-controller.php:216
+msgid "Image not found."
+msgstr ""
+
+#: includes/rest/class-library-controller.php:216
+msgid "Video not found."
+msgstr ""
+
+#: views/admin/page.php:18
+msgid "The JCORE Pakkaus screen needs JavaScript."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Optimizing"
+msgstr ""
+
+#: build/admin.js:1
+msgid "All"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:15
+msgid "In progress"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Plays in every browser and on every device. The safe choice."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Noticeably smaller files at the same quality, but not every browser can play it."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Ultrafast (largest files)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Superfast"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Very fast"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Faster"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Fast"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Medium (recommended)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Slow"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Slower"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Very slow (smallest files)"
+msgstr ""
+
+#: build/admin.js:1
+#: build/admin.js:31
+msgid "Keep original"
+msgstr ""
+
+#: build/admin.js:1
+msgid "2160p (4K)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "1440p (QHD)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "1080p (Full HD)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "720p (HD)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "480p (SD)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Off"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Lossless (same pixels)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Lossy, up to 256 colours (smallest)"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Visually lossless, large files"
+msgstr ""
+
+#: build/admin.js:1
+msgid "High quality"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Balanced"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Small files, visible artefacts"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Low quality"
+msgstr ""
+
+#. translators: %s: error code
+#: build/admin.js:2
+#, js-format
+msgid "Request failed (%s)."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Videos"
+msgstr ""
+
+#: build/admin.js:2
+#: build/admin.js:29
+msgid "Video"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Search videos"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Filter videos by status"
+msgstr ""
+
+#: build/admin.js:2
+msgid "No videos match."
+msgstr ""
+
+#: build/admin.js:2
+msgid "No videos yet"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Videos you upload to the media library show up here with their optimization status."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Upload a video"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Probably uploaded before the plugin was set up. They are sent to the service in small batches, so it is never flooded."
+msgstr ""
+
+#. translators: %s: number of videos
+#: build/admin.js:3
+#, js-format
+msgid "%s video"
+msgid_plural "%s videos"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of videos
+#: build/admin.js:4
+#, js-format
+msgid "%s video has never been optimized"
+msgid_plural "%s videos have never been optimized"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of videos
+#: build/admin.js:5
+#, js-format
+msgid "%s video queued for optimization."
+msgid_plural "%s videos queued for optimization."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:5
+#: build/admin.js:25
+#: build/admin.js:32
+#: build/admin.js:34
+msgid "Images"
+msgstr ""
+
+#: build/admin.js:5
+#: build/admin.js:34
+msgid "Image"
+msgstr ""
+
+#: build/admin.js:5
+msgid "Search images"
+msgstr ""
+
+#: build/admin.js:5
+msgid "Filter images by status"
+msgstr ""
+
+#: build/admin.js:5
+msgid "No images match."
+msgstr ""
+
+#: build/admin.js:5
+msgid "No JPEG or PNG images yet"
+msgstr ""
+
+#: build/admin.js:5
+msgid "JPEG and PNG images you upload to the media library show up here with their optimization status."
+msgstr ""
+
+#: build/admin.js:5
+msgid "Upload an image"
+msgstr ""
+
+#: build/admin.js:5
+msgid "Probably uploaded before the plugin was set up. They are sent to the service in batches every minute."
+msgstr ""
+
+#. translators: %s: number of images
+#: build/admin.js:6
+#, js-format
+msgid "%s image"
+msgid_plural "%s images"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images
+#: build/admin.js:7
+#, js-format
+msgid "%s image has never been optimized"
+msgid_plural "%s images have never been optimized"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of images
+#: build/admin.js:8
+#, js-format
+msgid "%s image queued for optimization."
+msgid_plural "%s images queued for optimization."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:8
+msgid "Checking service…"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Not connected"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Set up the optimizer service"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Service unreachable"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Connected"
+msgstr ""
+
+#. translators: %s: optimizer service version
+#: build/admin.js:9
+#, js-format
+msgid "Optimizer %s"
+msgstr ""
+
+#. translators: %s: video title
+#. translators: %s: image title
+#: build/admin.js:10
+#: build/admin.js:11
+#, js-format
+msgid "Compare “%s”"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Your browser cannot play the original file, so only the optimized video is shown. Open the original to view it in another player."
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:11
+msgid "Divider position"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Pause"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Play"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Seek"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:11
+msgid "Comparison view"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:11
+msgid "Slider"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:11
+msgid "Side by side"
+msgstr ""
+
+#: build/admin.js:10
+#: build/admin.js:11
+msgid "Saved"
+msgstr ""
+
+#: build/admin.js:10
+msgid "Open original"
+msgstr ""
+
+#. translators: %s: version label, e.g. WebP
+#: build/admin.js:12
+#, js-format
+msgid "Open %s"
+msgstr ""
+
+#: build/admin.js:12
+msgid "Updating live"
+msgstr ""
+
+#. translators: %s: number of videos or images
+#: build/admin.js:13
+#, js-format
+msgid "%s not optimized"
+msgid_plural "%s not optimized"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: percentage of the library
+#: build/admin.js:14
+#, js-format
+msgid "%s of the library processed"
+msgstr ""
+
+#: build/admin.js:14
+msgid "Space saved"
+msgstr ""
+
+#. translators: 1: percentage, 2: size before, 3: size after
+#: build/admin.js:15
+#, js-format
+msgid "%1$s smaller, %2$s → %3$s"
+msgstr ""
+
+#: build/admin.js:15
+msgid "Nothing optimized yet"
+msgstr ""
+
+#. translators: %s: number of videos or images
+#: build/admin.js:16
+#, js-format
+msgid "%s failed"
+msgid_plural "%s failed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:16
+msgid "No failures"
+msgstr ""
+
+#. translators: %s: percentage done, e.g. 42 %
+#: build/admin.js:17
+#, js-format
+msgid "Optimizing %s"
+msgstr ""
+
+#: build/admin.js:17
+msgid "optimized to"
+msgstr ""
+
+#. translators: %s: percentage saved, e.g. 42 %
+#: build/admin.js:18
+#: build/admin.js:33
+#, js-format
+msgid "−%s"
+msgstr ""
+
+#: build/admin.js:18
+msgid "With WebP"
+msgstr ""
+
+#. translators: %s: number of files (the image and its resized copies)
+#: build/admin.js:19
+#, js-format
+msgid "%s file"
+msgid_plural "%s files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin.js:19
+msgid "Optimization progress"
+msgstr ""
+
+#: build/admin.js:19
+msgid "Compare"
+msgstr ""
+
+#: build/admin.js:19
+msgid "Status"
+msgstr ""
+
+#: build/admin.js:19
+msgid "Size"
+msgstr ""
+
+#: build/admin.js:19
+msgid "Actions"
+msgstr ""
+
+#: build/admin.js:19
+msgid "← Previous"
+msgstr ""
+
+#. translators: 1: current page, 2: number of pages
+#: build/admin.js:20
+#, js-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: build/admin.js:20
+msgid "Next →"
+msgstr ""
+
+#: build/admin.js:20
+msgid "Connect your optimizer service"
+msgstr ""
+
+#: build/admin.js:20
+msgid "Videos and images are optimized by a self-hosted service. Add its URL and API token to start optimizing uploads."
+msgstr ""
+
+#: build/admin.js:20
+msgid "Set up the connection"
+msgstr ""
+
+#: build/admin.js:20
+msgid "Optimize all"
+msgstr ""
+
+#. translators: %s: error message
+#: build/admin.js:21
+#, js-format
+msgid "The optimizer service cannot be reached: %s"
+msgstr ""
+
+#. translators: %s: video or image title
+#: build/admin.js:22
+#, js-format
+msgid "Restored the original of “%s”."
+msgstr ""
+
+#. translators: %s: video or image title
+#: build/admin.js:23
+#, js-format
+msgid "“%s” was sent to the optimizer."
+msgstr ""
+
+#: build/admin.js:23
+msgid "The service must be able to download files from this site and send results to:"
+msgstr ""
+
+#: build/admin.js:23
+#: build/admin.js:28
+msgid "Copied"
+msgstr ""
+
+#: build/admin.js:23
+msgid "Copy URL"
+msgstr ""
+
+#: build/admin.js:23
+msgid "Checking the connection…"
+msgstr ""
+
+#: build/admin.js:23
+msgid "Not connected yet"
+msgstr ""
+
+#: build/admin.js:23
+msgid "Enter the URL and the API token of your optimizer service, then test the connection."
+msgstr ""
+
+#: build/admin.js:23
+msgid "Could not connect"
+msgstr ""
+
+#. translators: %s: optimizer service version
+#: build/admin.js:24
+#, js-format
+msgid "Connected to optimizer %s"
+msgstr ""
+
+#: build/admin.js:24
+msgid "FFmpeg"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Codecs"
+msgstr ""
+
+#: build/admin.js:24
+msgid "HDR tonemapping"
+msgstr ""
+
+#: build/admin.js:24
+msgid "Queue"
+msgstr ""
+
+#. translators: 1: running jobs, 2: waiting jobs, 3: parallel workers
+#: build/admin.js:25
+#: build/admin.js:26
+#, js-format
+msgid "%1$s running, %2$s waiting (%3$s at a time)"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Lossy PNG"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Lossless PNG"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Not supported by this version"
+msgstr ""
+
+#: build/admin.js:25
+msgid "Image queue"
+msgstr ""
+
+#: build/admin.js:26
+msgid "Save and test"
+msgstr ""
+
+#: build/admin.js:26
+msgid "Test connection"
+msgstr ""
+
+#: build/admin.js:26
+msgid "Browsers that support WebP get the WebP versions, the rest get the originals."
+msgstr ""
+
+#: build/admin.js:26
+#: build/admin.js:32
+msgid "WebP versions are sent, but without the Vary: Accept header. Caches and CDNs in front of the site may then give WebP to browsers that cannot show it."
+msgstr ""
+
+#: build/admin.js:26
+msgid "Browsers that do not support WebP get WebP too. Check the rules below."
+msgstr ""
+
+#. translators: %s: MIME type, e.g. image/jpeg
+#: build/admin.js:27
+#, js-format
+msgid "The server answers with %s even for browsers that support WebP, so the WebP versions are not used yet. Add the rules below to the Nginx configuration."
+msgstr ""
+
+#: build/admin.js:27
+msgid "an unknown type"
+msgstr ""
+
+#. translators: 1: URL, 2: error message
+#: build/admin.js:28
+#, js-format
+msgid "Could not request %1$s: %2$s"
+msgstr ""
+
+#: build/admin.js:28
+msgid "There is nothing to test with yet: optimize an image first, so it has a WebP version."
+msgstr ""
+
+#: build/admin.js:28
+msgid "Copy the rules"
+msgstr ""
+
+#: build/admin.js:28
+msgid "The location block must come before other locations that match images, and repeat their caching headers: add_header in a location replaces the ones it would otherwise inherit. Adjust the path if uploads live elsewhere."
+msgstr ""
+
+#: build/admin.js:28
+msgid "Check delivery"
+msgstr ""
+
+#: build/admin.js:28
+msgid "Test in this browser"
+msgstr ""
+
+#. translators: %s: PHP constant name
+#: build/admin.js:29
+#, js-format
+msgid "Set by %s in wp-config.php."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Video codec"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Not available on the connected service."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Settings saved."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Optimizer service"
+msgstr ""
+
+#: build/admin.js:29
+msgid "The self-hosted service that does the work. WordPress sends it a link to each video or image and gets the result back."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Service URL"
+msgstr ""
+
+#: build/admin.js:29
+msgid "API token"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Saved. Leave empty to keep it."
+msgstr ""
+
+#: build/admin.js:29
+msgid "The API_TOKEN configured on the service."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Connected to the optimizer service."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Add the service URL and API token first."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Automation"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Optimize videos and images as they are uploaded. Existing ones can be optimized from the Videos and Images tabs or the media library."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Optimize new image uploads"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Optimize new video uploads"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Skip videos smaller than (MB)"
+msgstr ""
+
+#: build/admin.js:29
+msgid "Small clips gain little and are left as they are."
+msgstr ""
+
+#: build/admin.js:29
+msgid "How the video track is encoded. The defaults suit most sites."
+msgstr ""
+
+#: build/admin.js:29
+msgid "Quality (CRF)"
+msgstr ""
+
+#. translators: 1: quality description, 2: recommended value
+#: build/admin.js:30
+#, js-format
+msgid "%1$s. Lower means better quality and larger files; %2$s is a good default for this codec."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Encoder speed"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Slower makes smaller files at the same quality, but takes longer."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Maximum resolution"
+msgstr ""
+
+#: build/admin.js:30
+msgid "Measured on the short side, so portrait videos work. Never upscales."
+msgstr ""
+
+#: build/admin.js:30
+msgid "Maximum frame rate"
+msgstr ""
+
+#. translators: %s: frames per second
+#: build/admin.js:31
+#, js-format
+msgid "%s fps"
+msgstr ""
+
+#: build/admin.js:31
+msgid "Audio"
+msgstr ""
+
+#: build/admin.js:31
+msgid "Audio is re-encoded to AAC, or copied as is when it is already small enough."
+msgstr ""
+
+#: build/admin.js:31
+msgid "Remove the audio track"
+msgstr ""
+
+#: build/admin.js:31
+msgid "For background and decorative videos that play muted anyway."
+msgstr ""
+
+#: build/admin.js:31
+msgid "AAC bitrate"
+msgstr ""
+
+#. translators: %s: kilobits per second
+#: build/admin.js:32
+#, js-format
+msgid "%s kbit/s"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Files"
+msgstr ""
+
+#: build/admin.js:32
+msgid "What happens to the file around the transcode."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Convert HDR to SDR"
+msgstr ""
+
+#: build/admin.js:32
+msgid "HDR videos, like the ones iPhones record, look washed out in most browsers otherwise."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Strip metadata"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Removes GPS location, device details and similar from the file."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Keep a backup of the original"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Lets you restore original videos and PNG files later, at the cost of disk space."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Minimum saving (%)"
+msgstr ""
+
+#: build/admin.js:32
+msgid "The original is kept when the optimized file is not at least this much smaller."
+msgstr ""
+
+#: build/admin.js:32
+msgid "JPEG and PNG images, and every resized copy WordPress makes of them. The originals stay where they are."
+msgstr ""
+
+#: build/admin.js:32
+msgid "The connected optimizer service is too old to optimize images. Update it first."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Create WebP versions"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Saved next to each file, e.g. photo.jpg.webp. The web server sends them to browsers that support WebP, and the original to the rest; see WebP delivery below."
+msgstr ""
+
+#: build/admin.js:32
+msgid "WebP quality"
+msgstr ""
+
+#: build/admin.js:32
+msgid "For JPEG images. At 80, most people cannot tell the WebP version from the original."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Lossless WebP for PNG images"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Keeps logos, screenshots and text pixel-perfect. Turn it off if most PNG images are photos, for much smaller files."
+msgstr ""
+
+#: build/admin.js:32
+msgid "PNG compression"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Replaces the PNG files themselves, for every browser. WordPress saves resized PNG files in full colour and barely compressed."
+msgstr ""
+
+#: build/admin.js:32
+msgid "PNG quality"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Images that would lose more than this allows, such as photos with smooth gradients, are compressed losslessly instead."
+msgstr ""
+
+#: build/admin.js:32
+msgid "The connected service has no lossy PNG compressor, so PNG files are compressed losslessly."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Minimum saving per file (%)"
+msgstr ""
+
+#: build/admin.js:32
+msgid "A WebP version or recompressed PNG is only kept when it is at least this much smaller."
+msgstr ""
+
+#: build/admin.js:32
+msgid "WebP delivery"
+msgstr ""
+
+#: build/admin.js:32
+msgid "WebP versions only help once the web server sends them. These Nginx rules send photo.jpg.webp in place of photo.jpg to browsers that support WebP."
+msgstr ""
+
+#: build/admin.js:32
+msgid "You have unsaved changes."
+msgstr ""
+
+#: build/admin.js:32
+msgid "All changes saved."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Discard"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Save settings"
+msgstr ""
+
+#: build/admin.js:32
+msgid "WebP for everyone"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Browsers that do not support WebP get WebP too. Check the Nginx rules in Settings."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Did not load"
+msgstr ""
+
+#: build/admin.js:32
+msgid "This browser could not load some of the images. Open them below to see what the server answers."
+msgstr ""
+
+#: build/admin.js:32
+msgid "Original sent"
+msgstr ""
+
+#: build/admin.js:32
+msgid "This browser supports WebP but got the original files, so the WebP versions are not used yet. Add the Nginx rules in Settings."
+msgstr ""
+
+#: build/admin.js:32
+msgid "No Vary header"
+msgstr ""
+
+#: build/admin.js:32
+msgid "Unknown"
+msgstr ""
+
+#: build/admin.js:32
+msgid "The images loaded, but this browser could not tell which file was sent. Images from another domain only show that when it allows cross-origin requests."
+msgstr ""
+
+#: build/admin.js:32
+msgid "WebP sent"
+msgstr ""
+
+#: build/admin.js:32
+msgid "This browser got the WebP versions, and browsers without WebP support get the originals."
+msgstr ""
+
+#. translators: 1: image size name, e.g. Full size, 2: file type, 3: file size
+#: build/admin.js:34
+#, js-format
+msgid "%1$s · %2$s %3$s"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Full size"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Yes"
+msgstr ""
+
+#: build/admin.js:34
+msgid "No"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Nothing to test yet"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Optimize an image first, so it has a WebP version."
+msgstr ""
+
+#: build/admin.js:34
+msgid "Loads recently optimized images in this browser, through any CDN or proxy in front of the site, and shows which file arrived. Each image is also requested as a browser without WebP support, which should get the original."
+msgstr ""
+
+#: build/admin.js:34
+msgid "Show the Nginx rules"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Test again"
+msgstr ""
+
+#: build/admin.js:34
+msgid "This browser got"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Without WebP support"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Vary: Accept"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Result"
+msgstr ""
+
+#: build/admin.js:34
+msgid "WebP test"
+msgstr ""
+
+#: build/admin.js:34
+msgid "Smaller, faster-loading videos and images, straight from the media library."
+msgstr ""
+
+#: build/admin.js:34
+msgid "Go to Plugins"
+msgstr ""
+
+#: build/admin.js:34
+msgid "JCORE Pakkaus sections"
+msgstr ""

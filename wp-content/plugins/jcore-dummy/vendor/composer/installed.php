@@ -1,0 +1,41 @@
+<?php return array(
+    'root' => array(
+        'name' => 'jcodigital/jcore-dummy',
+        'pretty_version' => 'v1.0.4',
+        'version' => '1.0.4.0',
+        'reference' => '2b9610ae2e79ceb6c549d9a0d8c1a91c0262ed63',
+        'type' => 'wordpress-plugin',
+        'install_path' => __DIR__ . '/../../',
+        'aliases' => array(),
+        'dev' => false,
+    ),
+    'versions' => array(
+        'composer/installers' => array(
+            'pretty_version' => 'v2.3.0',
+            'version' => '2.3.0.0',
+            'reference' => '12fb2dfe5e16183de69e784a7b84046c43d97e8e',
+            'type' => 'composer-plugin',
+            'install_path' => __DIR__ . '/./installers',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'jcodigital/jcore-dummy' => array(
+            'pretty_version' => 'v1.0.4',
+            'version' => '1.0.4.0',
+            'reference' => '2b9610ae2e79ceb6c549d9a0d8c1a91c0262ed63',
+            'type' => 'wordpress-plugin',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+        'jcodigital/jcore-update' => array(
+            'pretty_version' => 'v1.4.0',
+            'version' => '1.4.0.0',
+            'reference' => 'f24829062e3b78a90f15ee24143946e45bee46dc',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../jcodigital/jcore-update',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
+    ),
+);

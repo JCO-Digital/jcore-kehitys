@@ -1,0 +1,181 @@
+<?php
+
+/**
+ * Database setup and migrations.
+ *
+ * @package Jcore\Turva
+ */
+namespace Jcore\Turva;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+/**
+ * Handles table creation and default data seeding.
+ */
+class Database
+{
+    private const DB_VERSION = '1.3';
+    private const DB_VERSION_OPTION = 'jcore_turva_db_version';
+    /**
+     * Option holding the general settings array.
+     */
+    public const SETTINGS_OPTION = 'jcore_turva_settings';
+    /**
+     * Unprefixed table names, keyed by the short name the rest of the plugin uses.
+     */
+    private const TABLES = array('sources' => 'jcore_security_sources', 'reports' => 'jcore_security_reports', 'report_uris' => 'jcore_security_report_uris');
+    /**
+     * Returns the prefixed name of one of the plugin's tables.
+     *
+     * @param string $name One of `sources`, `reports` or `report_uris`.
+     *
+     * @return string
+     */
+    public static function table(string $name): string
+    {
+        global $wpdb;
+        return $wpdb->prefix . self::TABLES[$name];
+    }
+    /**
+     * Returns every table the plugin owns, prefixed.
+     *
+     * @return string[]
+     */
+    public static function tables(): array
+    {
+        return array_map(array(self::class, 'table'), array_keys(self::TABLES));
+    }
+    /**
+     * Runs install() if the stored DB version is behind the current one.
+     * Called on every plugins_loaded so schema changes deploy without reactivation.
+     */
+    public static function maybe_upgrade(): void
+    {
+        $old_version = get_option(self::DB_VERSION_OPTION);
+        if (self::DB_VERSION === $old_version) {
+            return;
+        }
+        // Prevent concurrent upgrades.
+        if (get_transient('jcore_turva_upgrading')) {
+            return;
+        }
+        set_transient('jcore_turva_upgrading', \true, 60);
+        if ($old_version && version_compare($old_version, '1.2', '<')) {
+            // We need the new table to exist before migrating.
+            self::install(\false);
+            self::migrate_to_1_2();
+        }
+        // Final install: ensures all indices are correct and updates version.
+        self::install(\true);
+        delete_transient('jcore_turva_upgrading');
+    }
+    /**
+     * Creates tables and seeds defaults. Run on plugin activation and upgrade.
+     *
+     * @param bool $update_version Whether to update the version option after install.
+     */
+    public static function install(bool $update_version = \true): void
+    {
+        global $wpdb;
+        require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+        $charset = $wpdb->get_charset_collate();
+        dbDelta('CREATE TABLE ' . self::table('sources') . " (\n\t\t\t  id          INT UNSIGNED NOT NULL AUTO_INCREMENT,\n\t\t\t  header_type VARCHAR(20)  NOT NULL DEFAULT '',\n\t\t\t  directive   VARCHAR(50)  NOT NULL DEFAULT '',\n\t\t\t  source      VARCHAR(500) NOT NULL DEFAULT '',\n\t\t\t  enabled     TINYINT(1)   NOT NULL DEFAULT 1,\n\t\t\t  created_at  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,\n\t\t\t  PRIMARY KEY  (id),\n\t\t\t  KEY header_directive_enabled (header_type, directive, enabled)\n\t\t\t) " . $charset . ';');
+        dbDelta('CREATE TABLE ' . self::table('reports') . " (\n\t\t\t  id                 INT UNSIGNED NOT NULL AUTO_INCREMENT,\n\t\t\t  violated_directive VARCHAR(100) NOT NULL DEFAULT '',\n\t\t\t  blocked_uri        VARCHAR(255) NOT NULL DEFAULT '',\n\t\t\t  report_count       INT UNSIGNED NOT NULL DEFAULT 1,\n\t\t\t  status             VARCHAR(10)  NOT NULL DEFAULT 'new',\n\t\t\t  processed          TINYINT(1)   NOT NULL DEFAULT 0,\n\t\t\t  first_seen         DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,\n\t\t\t  last_seen          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,\n\t\t\t  resurfaced_at      DATETIME     NULL DEFAULT NULL,\n\t\t\t  PRIMARY KEY  (id),\n\t\t\t  UNIQUE KEY dedup (violated_directive, blocked_uri)\n\t\t\t) " . $charset . ';');
+        dbDelta('CREATE TABLE ' . self::table('report_uris') . " (\n\t\t\t  id         INT UNSIGNED NOT NULL AUTO_INCREMENT,\n\t\t\t  report_id  INT UNSIGNED NOT NULL,\n\t\t\t  uri        VARCHAR(512) NOT NULL DEFAULT '',\n\t\t\t  last_seen  DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,\n\t\t\t  PRIMARY KEY  (id),\n\t\t\t  KEY report_id_last_seen (report_id, last_seen),\n\t\t\t  UNIQUE KEY report_uri (report_id, uri(191))\n\t\t\t) " . $charset . ';');
+        if ($update_version && get_option(self::DB_VERSION_OPTION) !== self::DB_VERSION) {
+            self::seed_defaults();
+            update_option(self::DB_VERSION_OPTION, self::DB_VERSION, \false);
+        }
+    }
+    /**
+     * Migrates data from 1.1 to 1.2.
+     *
+     * Moves document_uri to the new jcore_security_report_uris table and merges
+     * duplicate reports that differ only by document_uri or query strings in blocked_uri.
+     */
+    private static function migrate_to_1_2(): void
+    {
+        global $wpdb;
+        $reports_table = self::table('reports');
+        $uris_table = self::table('report_uris');
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $has_column = $wpdb->get_results($wpdb->prepare('SHOW COLUMNS FROM %i LIKE %s', $reports_table, 'document_uri'));
+        if (empty($has_column)) {
+            return;
+        }
+        // 1. Strip query strings from blocked_uri for all existing reports.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $wpdb->query($wpdb->prepare('UPDATE %i SET blocked_uri = SUBSTRING_INDEX(blocked_uri, \'?\', 1) WHERE blocked_uri LIKE %s', $reports_table, '%?%'));
+        // 2. Copy all existing document_uri values to the new table.
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $wpdb->query($wpdb->prepare('INSERT IGNORE INTO %i (report_id, uri, last_seen)
+				 SELECT id, document_uri, last_seen FROM %i
+				 WHERE document_uri != %s', $uris_table, $reports_table, ''));
+        // 3. Find duplicates that will now conflict under the new UNIQUE KEY (violated_directive, blocked_uri).
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $duplicates = $wpdb->get_results($wpdb->prepare('SELECT violated_directive, blocked_uri, COUNT(*) as c
+				 FROM %i
+				 GROUP BY violated_directive, blocked_uri
+				 HAVING c > %d', $reports_table, 1));
+        foreach ($duplicates as $dup) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $rows = $wpdb->get_results($wpdb->prepare('SELECT id, report_count, first_seen, last_seen, status, processed FROM %i
+					 WHERE violated_directive = %s AND blocked_uri = %s
+					 ORDER BY first_seen ASC', $reports_table, $dup->violated_directive, $dup->blocked_uri));
+            if (count($rows) < 2) {
+                continue;
+            }
+            $primary = array_shift($rows);
+            $total_count = (int) $primary->report_count;
+            $first_seen = $primary->first_seen;
+            $last_seen = $primary->last_seen;
+            $status = $primary->status;
+            $processed = (int) $primary->processed;
+            foreach ($rows as $row) {
+                $total_count += (int) $row->report_count;
+                if ($row->first_seen < $first_seen) {
+                    $first_seen = $row->first_seen;
+                }
+                if ($row->last_seen > $last_seen) {
+                    $last_seen = $row->last_seen;
+                }
+                if ('new' === $row->status) {
+                    $status = 'new';
+                }
+                if (!$row->processed) {
+                    $processed = 0;
+                }
+                // Update URIs to point to the primary report ID.
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                $wpdb->query($wpdb->prepare('UPDATE IGNORE %i SET report_id = %d WHERE report_id = %d', $uris_table, $primary->id, $row->id));
+                // Delete the now-redundant URIs from the old report ID that couldn't be moved due to duplicates.
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                $wpdb->delete($uris_table, array('report_id' => $row->id), array('%d'));
+                // Delete the duplicate report row.
+                // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+                $wpdb->delete($reports_table, array('id' => $row->id), array('%d'));
+            }
+            // Update the primary report row with aggregated values.
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->update($reports_table, array('report_count' => $total_count, 'first_seen' => $first_seen, 'last_seen' => $last_seen, 'status' => $status, 'processed' => $processed), array('id' => $primary->id), array('%d', '%s', '%s', '%s', '%d'), array('%d'));
+        }
+    }
+    /**
+     * Seeds the default CSP rule and general settings on first install.
+     */
+    private static function seed_defaults(): void
+    {
+        global $wpdb;
+        $table = self::table('sources');
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+        $count = (int) $wpdb->get_var($wpdb->prepare('SELECT COUNT(*) FROM %i', $table));
+        if (0 === $count) {
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+            $wpdb->insert($table, array('header_type' => 'csp', 'directive' => 'default-src', 'source' => "'self'", 'enabled' => 1), array('%s', '%s', '%s', '%d'));
+        }
+        if (!get_option(self::SETTINGS_OPTION)) {
+            update_option('jcore_turva_settings', array('hsts' => \true, 'hsts_max_age' => 31536000, 'nosniff' => \true, 'xss_protection' => \false, 'referrer_policy' => \false, 'referrer_value' => 'strict-origin-when-cross-origin', 'csp_mode' => 'disabled', 'csp_test_mode' => \false, 'google_multi_domain' => \false), \false);
+        }
+    }
+}

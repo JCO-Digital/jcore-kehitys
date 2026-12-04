@@ -1,0 +1,315 @@
+name: Build and Publish Plugin
+
+on:
+  workflow_call:
+    inputs:
+      slug:
+        required: true
+        type: string
+      version:
+        required: true
+        type: string
+      release_notes:
+        required: true
+        type: string
+      plugin_file:
+        required: true
+        type: string
+      build:
+        description: "Whether to run the build step (make ci). Set to false if assets are already committed."
+        required: false
+        type: boolean
+        default: true
+      pnpm_version:
+        description: "Optional: Version of pnpm to use. If not set, uses packageManager in package.json."
+        required: false
+        type: string
+      dist_repo:
+        description: "Optional: SSH URL of a distribution repository to push built files to (e.g. git@github.com:org/repo-dist.git)"
+        required: false
+        type: string
+      slack_channel:
+        description: "Optional: Slack channel to notify (e.g. #announcements)"
+        required: false
+        type: string
+    secrets:
+      UPDATE_API_KEY:
+        required: true
+      DIST_REPO_SSH_KEY:
+        required: false
+      SLACK_TOKEN:
+        required: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # 1. Checkout the tag created by foonver
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ inputs.version }}
+
+      # 2. Setup Environments
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.build }}
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        if: ${{ inputs.build }}
+        with:
+          version: ${{ inputs.pnpm_version || '' }}
+      - uses: shivammathur/setup-php@v2
+        if: ${{ inputs.build }}
+        with:
+          php-version: "8.2"
+          tools: composer, wp-cli
+
+      # 3. Build Assets and Zip
+      - name: Build
+        if: ${{ inputs.build }}
+        run: make ci
+
+      # 3a. Scope jcore-update's namespace, if this plugin bundles it.
+      #
+      # Verified end-to-end against jcore-dummy (v1.3.2 and v1.4.0):
+      # renames the library's classes, patches this plugin's own
+      # references to them (use-statements, static calls, and
+      # class_exists()-style string literals), and confirmed an old
+      # unscoped v1.2.0 copy loaded first in the same request no longer
+      # contaminates the scoped copy loaded after it. See
+      # build/scoper-config.php in jcore-update for the full rationale.
+      #
+      # The installed.json patch below is required, not optional: it
+      # remaps the cached PSR-4 prefix for jcore-update from `Jcore\Update\`
+      # to the new prefixed one, still pointing at the same src/ directory
+      # — php-scoper only rewrites the leading namespace segments and
+      # never moves files, so the path underneath is unchanged.
+      #
+      # An earlier version of this step instead switched the package to
+      # a classmap declaration plus `composer dump-autoload
+      # --classmap-authoritative`. That caused a real production fatal
+      # ("Class ... not found") because classmap-authoritative mode
+      # removes PHP's normal autoload fallback entirely: if a class is
+      # ever missing from the pre-built map for any reason, it's a hard,
+      # unrecoverable failure with no filesystem check at all. Plain PSR-4
+      # has no such cliff — it computes the file path live on every
+      # lookup — so remapping the prefix instead of switching to a
+      # classmap is the strictly safer fix for the same problem.
+      - name: Scope jcore-update namespace
+        if: ${{ inputs.build }}
+        run: |
+          set -e
+
+          if [ ! -d vendor/jcodigital/jcore-update ]; then
+            echo "jcore-update not bundled by this plugin, skipping."
+            exit 0
+          fi
+
+          JCORE_UPDATE_VERSION=$(jq -r '.packages[] | select(.name=="jcodigital/jcore-update") | .version' vendor/composer/installed.json | sed 's/^v//')
+          export JCORE_SCOPE_PREFIX="JcoreUpdate_$(echo "$JCORE_UPDATE_VERSION" | tr '.-' '_')"
+          echo "Scoping jcore-update ($JCORE_UPDATE_VERSION) under prefix $JCORE_SCOPE_PREFIX"
+
+          curl -sL https://github.com/humbug/php-scoper/releases/download/0.18.14/php-scoper.phar -o php-scoper.phar
+
+          php php-scoper.phar add-prefix \
+            --config=vendor/jcodigital/jcore-update/build/scoper-config.php \
+            --output-dir=.scoped-tmp \
+            --force
+
+          # Overlay the renamed library files and the patched references
+          # in this plugin's own PHP files back into place. .scoped-tmp
+          # only contains what the finders scanned, so this leaves every
+          # other vendor package untouched.
+          rsync -a .scoped-tmp/ ./
+          rm -rf .scoped-tmp php-scoper.phar
+
+          # Remap the cached PSR-4 prefix to match the renamed namespace,
+          # still pointing at src/ — the file layout under that prefix is
+          # unchanged by scoping.
+          jq --arg prefix "$JCORE_SCOPE_PREFIX" \
+            '(.packages[] | select(.name=="jcodigital/jcore-update") | .autoload) = {"psr-4": {($prefix + "\\Jcore\\Update\\"): "src/"}}' \
+            vendor/composer/installed.json > vendor/composer/installed.json.tmp
+          mv vendor/composer/installed.json.tmp vendor/composer/installed.json
+
+          composer dump-autoload --no-dev
+
+          # Tell the dist step below that this checkout has been rewritten.
+          echo "JCORE_SCOPED=true" >> "$GITHUB_ENV"
+      # Exclude lists, in order of precedence:
+      #
+      #   .zipexclude / zip_exclude.txt  zip's own -x@ patterns, matched
+      #                                  against the whole archive path.
+      #   .distignore                    rsync/gitignore patterns, the same
+      #                                  list the dist repo step below reads.
+      #
+      # The two syntaxes are not interchangeable: an unanchored `src` excludes
+      # every src/ at any depth for rsync, including vendor packages', while
+      # zip only matches it at the root. So a plugin that still ships a
+      # .zipexclude keeps using it, and only a plugin that has deleted it --
+      # having anchored its .distignore patterns with a leading slash -- gets
+      # the single-list behaviour. The .distignore path also assembles into a
+      # directory named after the slug first, so the zip carries the usual
+      # top-level plugin folder.
+      - name: Zip
+        run: |
+          set -e
+          mkdir -p release
+
+          if [ -f .zipexclude ]; then
+            zip -r release/${{ inputs.slug }}.zip . -x@.zipexclude
+          elif [ -f zip_exclude.txt ]; then
+            zip -r release/${{ inputs.slug }}.zip . -x@zip_exclude.txt
+          elif [ -f .distignore ]; then
+            rm -rf .dist-build
+            mkdir -p ".dist-build/${{ inputs.slug }}"
+            rsync -a \
+              --exclude=.git/ \
+              --exclude=.dist-build/ \
+              --exclude=release/ \
+              --exclude=.distignore \
+              --exclude-from=.distignore \
+              ./ ".dist-build/${{ inputs.slug }}/"
+            ( cd .dist-build && zip -qr "../release/${{ inputs.slug }}.zip" "${{ inputs.slug }}" )
+            rm -rf .dist-build
+          else
+            zip -r release/${{ inputs.slug }}.zip . -x "release/*" ".git/*" ".github/*"
+          fi
+
+      # 4. Extract metadata from the PHP file
+      - name: Extract metadata
+        id: metadata
+        run: |
+          echo "requires_wp=$(grep "Requires at least:" ${{ inputs.plugin_file }} | cut -d: -f2 | xargs)" >> $GITHUB_OUTPUT
+          echo "tested_wp=$(grep "Tested up to:" ${{ inputs.plugin_file }} | cut -d: -f2 | xargs)" >> $GITHUB_OUTPUT
+          echo "requires_php=$(grep "Requires PHP:" ${{ inputs.plugin_file }} | cut -d: -f2 | xargs)" >> $GITHUB_OUTPUT
+
+      # 5. Create GitHub Release
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ inputs.version }}
+          name: Release ${{ inputs.version }}
+          body: ${{ inputs.release_notes }}
+          files: release/${{ inputs.slug }}.zip
+
+      # 6. Notify Update API
+      - name: Publish to Update API
+        env:
+          UPDATE_API_KEY: ${{ secrets.UPDATE_API_KEY }}
+        run: |
+          curl -i -X POST https://update.jcore.fi/v1/versions \
+            -H "Content-Type: application/json" \
+            -H "X-API-Key: $UPDATE_API_KEY" \
+            -d '{
+              "slug": "${{ inputs.slug }}",
+              "version": "${{ inputs.version }}",
+              "download_url": "https://github.com/${{ github.repository }}/releases/download/v${{ inputs.version }}/${{ inputs.slug }}.zip",
+              "changelog": ${{ toJson(inputs.release_notes) }},
+              "requires_wp": "${{ steps.metadata.outputs.requires_wp }}",
+              "tested_wp": "${{ steps.metadata.outputs.tested_wp }}",
+              "requires_php": "${{ steps.metadata.outputs.requires_php }}"
+            }'
+
+      # 7. Publish to Dist Repo (Optional)
+      - name: Publish to Dist Repo
+        if: ${{ inputs.dist_repo != '' }}
+        shell: bash
+        env:
+          DIST_REPO: ${{ inputs.dist_repo }}
+          DIST_REPO_SSH_KEY: ${{ secrets.DIST_REPO_SSH_KEY }}
+          SSH_AUTH_SOCK: /tmp/ssh_agent.sock
+        run: |
+          if [ -z "$DIST_REPO_SSH_KEY" ]; then
+            echo "DIST_REPO_SSH_KEY is not set, skipping dist publish."
+            exit 0
+          fi
+
+          # Setup SSH
+          ssh-agent -a $SSH_AUTH_SOCK > /dev/null
+          ssh-add - <<< "$DIST_REPO_SSH_KEY"
+          mkdir -p ~/.ssh
+          # Extract hostname for keyscan
+          HOSTNAME=$(echo $DIST_REPO | sed -E 's/.*@([^:/]+).*/\1/; s/([^:/]+):.*/\1/')
+          ssh-keyscan -H "$HOSTNAME" >> ~/.ssh/known_hosts
+
+          # The scoping step rewrote this checkout in place so the zip is
+          # self-contained. The dist repo is consumed through Composer,
+          # where the root project supplies one shared jcore-update, so
+          # it must get the unscoped sources: restore the tracked files
+          # and, if scoping ran, reinstall an unscoped vendor for plugins
+          # that ship it. Untracked build output is left in place.
+          git checkout -- .
+          if [ "${JCORE_SCOPED:-}" = "true" ]; then
+            composer install --no-dev --no-interaction --no-progress
+          fi
+
+          # Clone dist repo
+          git clone "$DIST_REPO" dist_repo_clone
+
+          # Sync files
+          # 1. Start with hardcoded safety excludes
+          # 2. Add .distignore if it exists to control project-specific excludes
+          EXCLUDES=("--exclude=.git/" "--exclude=.github/" "--exclude=node_modules/" "--exclude=dist_repo_clone/" "--exclude=release/")
+          if [ -f .distignore ]; then
+            EXCLUDES+=("--exclude-from=.distignore")
+          fi
+
+          rsync -av --delete "${EXCLUDES[@]}" ./ dist_repo_clone/
+
+          cd dist_repo_clone
+
+          # Handle dist-specific gitignore
+          # If .distignore exists, it becomes the .gitignore for the dist repo
+          if [ -f .distignore ]; then
+            mv .distignore .gitignore
+          fi
+
+          # Drop files the dist repo still tracks from before they were
+          # added to .distignore. rsync --delete never removes excluded
+          # paths, so a stale vendor/ committed by an earlier release
+          # would otherwise ship forever.
+          git ls-files -z --cached --ignored --exclude-standard \
+            | xargs -0 -r git rm --cached --quiet
+
+          # Commit, Tag and Push
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Ensure we use the 'main' branch
+          if git checkout main 2>/dev/null; then
+            CURRENT_BRANCH="main"
+          elif [ "$(git branch --show-current)" = "master" ]; then
+            git branch -m master main
+            CURRENT_BRANCH="main"
+          else
+            git checkout -b main
+            CURRENT_BRANCH="main"
+          fi
+
+          git add .
+
+          if git diff --quiet && git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Release v${{ inputs.version }}"
+            git tag -a "v${{ inputs.version }}" -m "Release v${{ inputs.version }}"
+            git push origin "$CURRENT_BRANCH"
+            git push origin "v${{ inputs.version }}"
+          fi
+
+      # 8. Notify Slack (Optional)
+      - name: Notify Slack
+        if: ${{ inputs.slack_channel != '' }}
+        uses: slackapi/slack-github-action@v1.27.0
+        with:
+          channel-id: ${{ inputs.slack_channel }}
+          slack-message: |
+            🚀 *${{ inputs.slug }}* version *${{ inputs.version }}* has been successfully published!
+            <https://github.com/${{ github.repository }}/releases/tag/v${{ inputs.version }}|View Release>
+
+            *Release Notes:*
+            ${{ inputs.release_notes }}
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_TOKEN }}

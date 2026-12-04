@@ -1,0 +1,248 @@
+# Copyright (C) 2026 J&Co Digital Oy
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: JCORE Taika 0.3.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/jcore-taika\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-15T15:11:40+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: jcore-taika\n"
+
+#. Plugin Name of the plugin
+#: jcore-taika.php
+msgid "JCORE Taika"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: jcore-taika.php
+msgid "https://github.com/JCO-Digital/jcore-taika"
+msgstr ""
+
+#. Description of the plugin
+#: jcore-taika.php
+msgid "Lets invited users read, draft and publish posts from AI assistants through the bojaco MCP gateway."
+msgstr ""
+
+#. Author of the plugin
+#: jcore-taika.php
+msgid "J&Co Digital Oy"
+msgstr ""
+
+#. Author URI of the plugin
+#: jcore-taika.php
+msgid "https://jco.fi"
+msgstr ""
+
+#: includes/abilities/class-media.php:57
+msgid "Give a public https:// URL."
+msgstr ""
+
+#: includes/abilities/class-media.php:76
+msgid "The file is larger than this site accepts."
+msgstr ""
+
+#: includes/abilities/class-posts.php:204
+msgid "This post is already visible to visitors. Use publish-post to change it, so the change is confirmed first."
+msgstr ""
+
+#: includes/abilities/class-posts.php:269
+msgid "The post is already live and no changes were given."
+msgstr ""
+
+#. translators: %s: input field name, categories or tags.
+#: includes/abilities/class-posts.php:376
+#, php-format
+msgid "This post type does not use %s."
+msgstr ""
+
+#. translators: %s: input field name, categories or tags.
+#: includes/abilities/class-posts.php:385
+#, php-format
+msgid "You are not allowed to set %s."
+msgstr ""
+
+#: includes/abilities/class-posts.php:431
+msgid "This post type does not use featured images."
+msgstr ""
+
+#: includes/abilities/class-posts.php:444
+msgid "featured_media must be the ID of an image in the media library. Use upload-media to add one."
+msgstr ""
+
+#: includes/abilities/class-posts.php:531
+msgid "No post or page with that ID. Use list-posts to find it."
+msgstr ""
+
+#: includes/class-abilities.php:51
+msgid "Taika"
+msgstr ""
+
+#: includes/class-abilities.php:52
+msgid "Read, draft and publish posts and pages from AI assistants."
+msgstr ""
+
+#: includes/class-abilities.php:66
+msgid "List posts"
+msgstr ""
+
+#: includes/class-abilities.php:67
+msgid "Lists posts or pages you can edit, most recently modified first, with ID, title, status and modified time. Use it to find a post ID before reading or editing."
+msgstr ""
+
+#: includes/class-abilities.php:75
+msgid "Only list posts with this status."
+msgstr ""
+
+#: includes/class-abilities.php:79
+msgid "Search words in the title and content."
+msgstr ""
+
+#: includes/class-abilities.php:114
+msgid "Get post"
+msgstr ""
+
+#: includes/class-abilities.php:115
+msgid "Returns one post or page with its full content as block markup, plus a version token. Keep the <!-- wp:... --> block comments when editing, and pass version as expected_version to update-post or publish-post."
+msgstr ""
+
+#: includes/class-abilities.php:127
+msgid "List categories and tags"
+msgstr ""
+
+#: includes/class-abilities.php:128
+msgid "Lists categories or tags with their IDs. Use category IDs from here when creating or updating posts."
+msgstr ""
+
+#: includes/class-abilities.php:154
+msgid "Create draft"
+msgstr ""
+
+#: includes/class-abilities.php:155
+msgid "Creates a new post or page as a draft, or pending review. It is not visible to visitors until publish-post is used. Write content as block markup."
+msgstr ""
+
+#: includes/class-abilities.php:173
+msgid "Update draft"
+msgstr ""
+
+#: includes/class-abilities.php:174
+msgid "Changes a post or page that is not live yet. Only the fields given are changed. Refuses published posts: use publish-post for those. Fetch the post first and pass its version as expected_version."
+msgstr ""
+
+#: includes/class-abilities.php:193
+msgid "Publish post"
+msgstr ""
+
+#: includes/class-abilities.php:194
+msgid "Makes a draft visible to visitors, or applies the given changes to a post that is already live. Confirm with the user before calling. Pass the post's version as expected_version."
+msgstr ""
+
+#: includes/class-abilities.php:212
+msgid "Upload media"
+msgstr ""
+
+#: includes/class-abilities.php:213
+msgid "Adds an image or file from a public https URL to the media library and returns its attachment ID and URL."
+msgstr ""
+
+#: includes/class-abilities.php:219
+msgid "Public https:// address of the file."
+msgstr ""
+
+#: includes/class-abilities.php:224
+msgid "Alternative text for images."
+msgstr ""
+
+#: includes/class-abilities.php:229
+msgid "Attach the file to this post."
+msgstr ""
+
+#: includes/class-abilities.php:338
+msgid "Post or page ID."
+msgstr ""
+
+#: includes/class-abilities.php:365
+msgid "draft, or pending to ask an editor for review."
+msgstr ""
+
+#: includes/class-abilities.php:377
+msgid "The version value from get-post. The write is refused if the post changed since."
+msgstr ""
+
+#: includes/class-abilities.php:391
+msgid "Post content as block markup."
+msgstr ""
+
+#: includes/class-abilities.php:397
+msgid "Category IDs from list-terms. Replaces the current categories. Posts only."
+msgstr ""
+
+#: includes/class-abilities.php:402
+msgid "Tag names; new ones are created. Replaces the current tags. Posts only."
+msgstr ""
+
+#: includes/class-abilities.php:407
+msgid "Attachment ID of an image from upload-media to use as the featured image. 0 removes it."
+msgstr ""
+
+#: includes/class-abilities.php:447
+msgid "Attachment ID of the featured image, or 0 when there is none."
+msgstr ""
+
+#: includes/class-write-guard.php:80
+msgid "Pass expected_version with the version value from get-post, so changes made by others are not overwritten."
+msgstr ""
+
+#: includes/class-write-guard.php:89
+msgid "The post changed after it was read. Fetch it again, reapply the changes and retry."
+msgstr ""
+
+#. translators: %s: display name of the user editing the post.
+#: includes/class-write-guard.php:123
+#, php-format
+msgid "%s is editing this post right now. Try again when they have finished."
+msgstr ""
+
+#: includes/class-write-guard.php:124
+msgid "Another user"
+msgstr ""
+
+#: includes/class-write-guard.php:147
+msgid "The post uses blocks but the new content has no block markup. Keep the <!-- wp:... --> comments when editing."
+msgstr ""
+
+#. translators: %s: description of the markup problem.
+#: includes/class-write-guard.php:158
+#, php-format
+msgid "The block markup is broken: %s"
+msgstr ""
+
+#. translators: %s: block name.
+#: includes/class-write-guard.php:217
+#, php-format
+msgid "the attributes of a %s block are not valid JSON."
+msgstr ""
+
+#. translators: %s: block name.
+#: includes/class-write-guard.php:229
+#, php-format
+msgid "a closing %s comment has no opening comment."
+msgstr ""
+
+#. translators: 1: block name that should close, 2: block name that closed.
+#: includes/class-write-guard.php:231
+#, php-format
+msgid "expected the %1$s block to close, found a closing %2$s comment."
+msgstr ""
+
+#. translators: %s: block name.
+#: includes/class-write-guard.php:241
+#, php-format
+msgid "the %s block is never closed."
+msgstr ""

@@ -1,0 +1,5 @@
+# Written by jcore: the jcore versions this project works with.
+# Commit it, but don't edit it by hand.
+
+# The oldest jcore that can run the project.
+minVersion = "4.13.0-beta.1"

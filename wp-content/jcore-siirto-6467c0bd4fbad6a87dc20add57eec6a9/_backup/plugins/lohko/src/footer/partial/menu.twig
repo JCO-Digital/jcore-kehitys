@@ -1,0 +1,10 @@
+{# Footer menu #}
+{% if items %}
+	<ul class="menu">
+		{% include '@lohko/menu.twig' with {
+			items: items,
+			level: 0,
+			show_children: true
+		} only %}
+	</ul>
+{% endif %}
